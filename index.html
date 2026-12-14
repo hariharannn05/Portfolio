@@ -96,6 +96,7 @@ h1 span{background:linear-gradient(90deg,#fff,#ededed,#ff8499,#ff3156,#fff);back
 h2{font:800 clamp(36px,4.8vw,62px)/1.02 "Manrope";letter-spacing:-.045em;margin:8px 0 0}
 .section-head p{margin:0;color:var(--grey);line-height:1.75;font-size:15px}
 
+
 .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}
 .card{position:relative;overflow:hidden;padding:22px;border-radius:20px;border:1px solid var(--line-soft);background:linear-gradient(180deg,#16161b,#121216);box-shadow:0 14px 44px rgba(0,0,0,.14);transition:.2s}
 .card:after{content:"";position:absolute;left:0;top:0;width:4px;height:100%;background:linear-gradient(var(--red),transparent);opacity:.72}
@@ -208,6 +209,82 @@ body.inner-page{min-height:100vh}
   visibility:hidden;
   transition:opacity .32s ease,visibility .32s ease;
 }
+
+
+/* Resume Download Button */
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.resume-download {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 10px 13px;
+    background: #151519;
+    color: #ffffff;
+    border: 1px solid #d7193f;
+    border-radius: 11px;
+    font-family: "DM Sans", sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+    text-decoration: none;
+    transition: all 0.25s ease;
+}
+
+.resume-download svg {
+    color: #ff3156;
+}
+
+.resume-download:hover {
+    background: #d7193f;
+    border-color: #ff3156;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 25px rgba(215, 25, 63, 0.3);
+}
+
+.resume-download:hover svg {
+    color: #ffffff;
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 920px) {
+
+    .nav-actions {
+        gap: 6px;
+    }
+
+    .resume-download {
+        font-size: 10px;
+        padding: 9px 10px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .resume-download {
+        font-size: 9px;
+        padding: 8px;
+        gap: 4px;
+    }
+
+    .resume-download svg {
+        width: 12px;
+        height: 12px;
+    }
+
+    .nav {
+        gap: 6px;
+    }
+}
+
 .page-loader.show{
   opacity:1;
   visibility:visible;
@@ -357,20 +434,71 @@ body.inner-page{min-height:100vh}
 <div class="progress" id="progress"></div>
 <div class="glow" id="glow"></div>
 
+
 <div class="container nav-wrap">
-  <nav class="nav">
-    <a class="brand" href="#home" data-target="home"><span class="brand-mark"></span> HARI // AI ENGINEER</a>
-    <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open navigation"><span></span><span></span><span></span></button><div class="navlinks" id="navLinks"><a href="#home" data-target="home">Home</a>
-      <a href="#about" data-target="about">About</a>
-      <a href="#experience" data-target="experience">Experience</a>
-      <a href="#projects" data-target="projects">Projects</a>
-      <a href="#lab" data-target="lab">AI Lab</a>
-      <a href="#skills" data-target="skills">Stack</a>
-      <a href="#education" data-target="education">Education</a><a href="#certifications" data-target="certifications">Certifications</a><a href="#contact" data-target="contact">Contact</a>
-    </div>
-    <a class="cta-small" href="mailto:reachhariece@gmail.com">Contact ↗</a>
-  </nav>
+    <nav class="nav">
+
+        <a class="brand" href="#home" data-target="home">
+            <span class="brand-mark"></span>
+            HARI // AI ENGINEER
+        </a>
+
+        <button class="mobile-menu-btn"
+                id="mobileMenuBtn"
+                aria-label="Open navigation">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <div class="navlinks" id="navLinks">
+
+            <a href="#home" data-target="home">Home</a>
+            <a href="#about" data-target="about">About</a>
+            <a href="#experience" data-target="experience">Experience</a>
+            <a href="#projects" data-target="projects">Projects</a>
+            <a href="#lab" data-target="lab">AI Lab</a>
+            <a href="#skills" data-target="skills">Stack</a>
+            <a href="#education" data-target="education">Education</a>
+            <a href="#certifications" data-target="certifications">Certifications</a>
+            <a href="#contact" data-target="contact">Contact</a>
+
+        </div>
+
+        <div class="nav-actions">
+
+            <a class="cta-small"
+               href="mailto:reachhariece@gmail.com">
+                Contact ↗
+            </a>
+
+            <a class="resume-download"
+               href="./HARIHARAN_PS_AI_Engineer.pdf"
+               download="Hariharan_AI_Engineer_Resume.pdf">
+
+                <svg width="16" height="16"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="2"
+                     stroke-linecap="round"
+                     stroke-linejoin="round">
+
+                    <path d="M12 3v12"/>
+                    <path d="m7 10 5 5 5-5"/>
+                    <path d="M4 16v5h16v-5"/>
+
+                </svg>
+
+                Download Resume
+
+            </a>
+
+        </div>
+
+    </nav>
 </div>
+
 
 <main>
 <section id="home" class="hero container page-view active-view">
@@ -754,6 +882,912 @@ if(mobileMenuBtn&&navLinks){
 }
 
 </script>
+
+<!-- ================================================= -->
+<!-- ASK HARIHARAN AI - CHATBOT START                   -->
+<!-- ================================================= -->
+
+<style>
+
+#hari-chat-launcher {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    z-index: 9998;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: linear-gradient(135deg, #d7193f, #ff3156);
+    color: #ffffff;
+    border: 1px solid #ff5275;
+    border-radius: 50px;
+    padding: 15px 22px;
+    font-family: "DM Sans", sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 8px 35px rgba(215, 25, 63, 0.4);
+    transition: all 0.3s ease;
+}
+
+#hari-chat-launcher:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 40px rgba(215, 25, 63, 0.6);
+}
+
+#hari-chat-launcher svg {
+    width: 23px;
+    height: 23px;
+}
+
+/* Chat Window */
+
+#hari-chat-window {
+    position: fixed;
+    bottom: 95px;
+    right: 25px;
+    width: 390px;
+    height: 570px;
+    max-height: calc(100dvh - 115px);
+    z-index: 9998;
+    background: #121216;
+    border: 1px solid #363039;
+    border-radius: 20px;
+    box-shadow: 0 25px 80px rgba(0, 0, 0, 0.6);
+    overflow: hidden;
+    display: none;
+    flex-direction: column;
+    font-family: "DM Sans", sans-serif;
+    color: #ffffff;
+}
+
+#hari-chat-window.hari-open {
+    display: flex;
+    animation: hariChatOpen 0.25s ease;
+}
+
+@keyframes hariChatOpen {
+    from {
+        opacity: 0;
+        transform: translateY(15px) scale(0.97);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Chat Header */
+
+.hari-chat-header {
+    background: linear-gradient(135deg, #30131c, #151519);
+    padding: 18px;
+    border-bottom: 1px solid #38222b;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.hari-chat-avatar {
+    background: #d7193f;
+    width: 44px;
+    height: 44px;
+    border-radius: 13px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    font-family: "Space Grotesk", sans-serif;
+    font-weight: 700;
+    font-size: 17px;
+    box-shadow: 0 0 20px rgba(215, 25, 63, 0.25);
+}
+
+.hari-chat-heading {
+    flex: 1;
+}
+
+.hari-chat-heading h3 {
+    margin: 0 0 5px;
+    font-size: 16px;
+    font-family: "Manrope", sans-serif;
+    color: #ffffff;
+}
+
+.hari-chat-subtitle {
+    font-size: 10px;
+    color: #b8b8bf;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.hari-chat-status {
+    height: 7px;
+    width: 7px;
+    border-radius: 50%;
+    background: #ff3156;
+    box-shadow: 0 0 8px #ff3156;
+}
+
+#hari-chat-close {
+    background: transparent;
+    border: 0;
+    color: #ffffff;
+    font-size: 27px;
+    cursor: pointer;
+    padding: 4px 8px;
+}
+
+/* Chat Messages */
+
+#hari-chat-messages {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    background: #0e0e12;
+    scrollbar-width: thin;
+    scrollbar-color: #45454d transparent;
+}
+
+.hari-message {
+    max-width: 90%;
+    padding: 12px 14px;
+    border-radius: 14px;
+    font-size: 13px;
+    line-height: 1.7;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    animation: hariMessageIn 0.2s ease;
+}
+
+@keyframes hariMessageIn {
+    from {
+        opacity: 0;
+        transform: translateY(5px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hari-message.bot {
+    align-self: flex-start;
+    background: #1b1b21;
+    border: 1px solid #2b2b33;
+    color: #e9e9ed;
+    border-bottom-left-radius: 4px;
+}
+
+.hari-message.user {
+    align-self: flex-end;
+    background: linear-gradient(135deg, #b91435, #d7193f);
+    color: white;
+    border-bottom-right-radius: 4px;
+}
+
+/* Suggested Questions */
+
+#hari-suggestions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.hari-suggestion {
+    background: #16161b;
+    border: 1px solid #38252d;
+    color: #dedee3;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 12px;
+    cursor: pointer;
+    text-align: left;
+    transition: 0.2s;
+}
+
+.hari-suggestion:hover {
+    border-color: #d7193f;
+    background: #26131b;
+    color: #ffffff;
+}
+
+/* Typing Animation */
+
+.hari-typing {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 15px;
+}
+
+.hari-typing span {
+    width: 7px;
+    height: 7px;
+    background: #ff3156;
+    border-radius: 50%;
+    animation: hariTyping 1.3s infinite;
+}
+
+.hari-typing span:nth-child(2) {
+    animation-delay: 0.15s;
+}
+
+.hari-typing span:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+@keyframes hariTyping {
+    0%, 60%, 100% {
+        transform: translateY(0);
+        opacity: 0.4;
+    }
+    30% {
+        transform: translateY(-5px);
+        opacity: 1;
+    }
+}
+
+/* Chat Input */
+
+.hari-chat-footer {
+    padding: 13px;
+    background: #151519;
+    border-top: 1px solid #2a2a31;
+}
+
+.hari-chat-input-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+#hari-chat-input {
+    flex: 1;
+    min-width: 0;
+    padding: 13px 12px;
+    background: #0b0b0e;
+    color: #ffffff;
+    border: 1px solid #34343c;
+    border-radius: 11px;
+    font-size: 13px;
+    font-family: inherit;
+    outline: none;
+}
+
+#hari-chat-input:focus {
+    border-color: #d7193f;
+    box-shadow: 0 0 0 2px rgba(215, 25, 63, 0.1);
+}
+
+#hari-chat-input::placeholder {
+    color: #777780;
+}
+
+#hari-chat-send {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    background: #d7193f;
+    color: white;
+    border: none;
+    border-radius: 11px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+#hari-chat-send:hover {
+    background: #ff3156;
+}
+
+#hari-chat-send:disabled,
+.hari-suggestion:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.hari-chat-disclaimer {
+    font-size: 9px;
+    text-align: center;
+    color: #8f8f98;
+    margin: 10px 0 0;
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 600px) {
+
+    #hari-chat-launcher {
+        bottom: 16px;
+        right: 15px;
+        padding: 13px 17px;
+        font-size: 12px;
+    }
+
+    #hari-chat-window {
+        right: 12px;
+        bottom: 80px;
+        width: calc(100% - 24px);
+        height: 550px;
+        max-height: calc(100dvh - 100px);
+        border-radius: 17px;
+    }
+
+    #hari-chat-input {
+        font-size: 16px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #hari-chat-window,
+    .hari-message,
+    .hari-typing span {
+        animation: none;
+    }
+}
+
+</style>
+
+
+<!-- Floating Chatbot Button -->
+
+<button
+    id="hari-chat-launcher"
+    type="button"
+    aria-controls="hari-chat-window"
+    aria-expanded="false"
+    aria-label="Open Hariharan AI chatbot"
+>
+
+    <svg
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+    >
+        <path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5
+                 H4l2.4-4.1A8.5 8.5 0 1 1 21 11.5Z"/>
+        <path d="M9 12h.01M13 12h.01M17 12h.01"/>
+    </svg>
+
+    Ask Hariharan AI
+
+</button>
+
+
+<!-- Chatbot Window -->
+
+<div
+    id="hari-chat-window"
+    role="dialog"
+    aria-label="Ask Hariharan AI"
+    aria-hidden="true"
+>
+
+    <!-- Header -->
+
+    <div class="hari-chat-header">
+
+        <div class="hari-chat-avatar">AI</div>
+
+        <div class="hari-chat-heading">
+
+            <h3>Ask Hariharan AI</h3>
+
+            <div class="hari-chat-subtitle">
+                <span class="hari-chat-status"></span>
+                PERSONAL PORTFOLIO ASSISTANT
+            </div>
+
+        </div>
+
+        <button
+            id="hari-chat-close"
+            type="button"
+            aria-label="Close chatbot"
+        >
+            &times;
+        </button>
+
+    </div>
+
+
+    <!-- Messages -->
+
+    <div
+        id="hari-chat-messages"
+        role="log"
+        aria-live="polite"
+        aria-label="Chat messages"
+    >
+
+        <div class="hari-message bot">Hi there! 👋
+
+I'm Hariharan's AI portfolio assistant.
+
+Ask me anything about his professional experience, technical skills, AI projects, education or certifications.</div>
+
+
+        <!-- Suggested Questions -->
+
+        <div id="hari-suggestions">
+
+            <button
+                type="button"
+                class="hari-suggestion"
+                data-question="Tell me about Hariharan"
+            >
+                👤 Tell me about Hariharan
+            </button>
+
+            <button
+                type="button"
+                class="hari-suggestion"
+                data-question="What is his experience in Generative AI?"
+            >
+                ✨ Generative AI Experience
+            </button>
+
+            <button
+                type="button"
+                class="hari-suggestion"
+                data-question="Explain his MCP and LangGraph experience"
+            >
+                🤖 Agentic AI &amp; MCP Projects
+            </button>
+
+            <button
+                type="button"
+                class="hari-suggestion"
+                data-question="What are his technical skills?"
+            >
+                💻 Explore Technical Skills
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- Input Area -->
+
+    <div class="hari-chat-footer">
+
+        <form id="hari-chat-form">
+
+            <div class="hari-chat-input-row">
+
+                <input
+                    type="text"
+                    id="hari-chat-input"
+                    placeholder="Ask about my profile..."
+                    autocomplete="off"
+                    maxlength="2000"
+                    aria-label="Your question"
+                >
+
+                <button
+                    type="submit"
+                    id="hari-chat-send"
+                    aria-label="Send message"
+                >
+
+                    <svg
+                        width="20"
+                        height="20"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                    >
+                        <path d="M22 2 7 13"/>
+                        <path d="m22 2-7 20-4-9-9-4Z"/>
+                    </svg>
+
+                </button>
+
+            </div>
+
+        </form>
+
+        <p class="hari-chat-disclaimer">
+            Powered by RAG · FAISS · OpenRouter
+            <br>
+            AI-generated answers based on Hariharan's resume.
+        </p>
+
+    </div>
+
+</div>
+
+
+<!-- JavaScript -->
+
+<script>
+
+(function () {
+
+    // =============================================
+    // BACKEND API CONFIGURATION
+    // =============================================
+
+    const CHAT_API = "http://127.0.0.1:8000/chat";
+
+
+    // =============================================
+    // GET HTML ELEMENTS
+    // =============================================
+
+    const launcher = document.getElementById(
+        "hari-chat-launcher"
+    );
+
+    const chatWindow = document.getElementById(
+        "hari-chat-window"
+    );
+
+    const closeButton = document.getElementById(
+        "hari-chat-close"
+    );
+
+    const messages = document.getElementById(
+        "hari-chat-messages"
+    );
+
+    const input = document.getElementById(
+        "hari-chat-input"
+    );
+
+    const sendButton = document.getElementById(
+        "hari-chat-send"
+    );
+
+    const suggestions = document.getElementById(
+        "hari-suggestions"
+    );
+
+    const form = document.getElementById(
+        "hari-chat-form"
+    );
+
+    let isLoading = false;
+
+
+    // =============================================
+    // OPEN / CLOSE CHATBOT
+    // =============================================
+
+    function toggleChat(open) {
+
+        chatWindow.classList.toggle("hari-open", open);
+
+        launcher.setAttribute(
+            "aria-expanded",
+            String(open)
+        );
+
+        chatWindow.setAttribute(
+            "aria-hidden",
+            String(!open)
+        );
+
+        if (open) {
+
+            input.focus();
+            scrollToBottom();
+
+        } else {
+
+            launcher.focus();
+
+        }
+    }
+
+    launcher.addEventListener("click", function () {
+
+        const isOpen = chatWindow.classList.contains(
+            "hari-open"
+        );
+
+        toggleChat(!isOpen);
+
+    });
+
+    closeButton.addEventListener("click", function () {
+
+        toggleChat(false);
+
+    });
+
+    document.addEventListener("keydown", function (event) {
+
+        if (
+            event.key === "Escape" &&
+            chatWindow.classList.contains("hari-open")
+        ) {
+
+            toggleChat(false);
+
+        }
+
+    });
+
+
+    // =============================================
+    // AUTO SCROLL
+    // =============================================
+
+    function scrollToBottom() {
+
+        messages.scrollTop = messages.scrollHeight;
+
+    }
+
+
+    // =============================================
+    // DISPLAY MESSAGE
+    // =============================================
+
+    function addMessage(text, sender) {
+
+        const message = document.createElement("div");
+
+        message.className = "hari-message " + sender;
+
+        // Use textContent to avoid executing HTML
+        message.textContent = text;
+
+        messages.appendChild(message);
+
+        scrollToBottom();
+
+        return message;
+
+    }
+
+
+    // =============================================
+    // TYPING ANIMATION
+    // =============================================
+
+    function showTyping() {
+
+        const typing = document.createElement("div");
+
+        typing.className = "hari-message bot hari-typing";
+
+        typing.setAttribute(
+            "aria-label",
+            "Assistant is thinking"
+        );
+
+        typing.innerHTML = `
+            <span></span>
+            <span></span>
+            <span></span>
+        `;
+
+        messages.appendChild(typing);
+
+        scrollToBottom();
+
+        return typing;
+
+    }
+
+
+    // =============================================
+    // SEND QUESTION TO FASTAPI BACKEND
+    // =============================================
+
+    async function sendMessage(question) {
+
+        question = question.trim();
+
+        if (!question || isLoading) {
+            return;
+        }
+
+        isLoading = true;
+
+        sendButton.disabled = true;
+
+        input.value = "";
+
+        suggestions.style.display = "none";
+
+
+        // Display user message
+
+        addMessage(question, "user");
+
+
+        // Display loading animation
+
+        const typing = showTyping();
+
+
+        // Request timeout
+
+        const controller = new AbortController();
+
+        const timeout = setTimeout(function () {
+
+            controller.abort();
+
+        }, 90000);
+
+
+        try {
+
+            const response = await fetch(CHAT_API, {
+
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify({
+                    query: question
+                }),
+
+                signal: controller.signal
+
+            });
+
+
+            // Handle rate limits
+
+            if (response.status === 429) {
+
+                throw new Error("RATE_LIMIT");
+
+            }
+
+
+            // Handle other backend errors
+
+            if (!response.ok) {
+
+                throw new Error("API_ERROR");
+
+            }
+
+
+            // Convert response to JSON
+
+            const data = await response.json();
+
+
+            // Validate generated answer
+
+            if (
+                typeof data.response !== "string" ||
+                !data.response.trim()
+            ) {
+
+                throw new Error("EMPTY_RESPONSE");
+
+            }
+
+
+            // Remove typing animation
+
+            typing.remove();
+
+
+            // Display chatbot answer
+
+            addMessage(data.response, "bot");
+
+
+        } catch (error) {
+
+            typing.remove();
+
+            console.error("Chatbot Error:", error);
+
+
+            if (error.message === "RATE_LIMIT") {
+
+                addMessage(
+                    "The AI service is currently busy. " +
+                    "Please try again in a moment.",
+                    "bot"
+                );
+
+            } else if (error.name === "AbortError") {
+
+                addMessage(
+                    "The request took longer than expected. " +
+                    "Please try asking again.",
+                    "bot"
+                );
+
+            } else {
+
+                addMessage(
+                    "I'm temporarily unable to respond. " +
+                    "Please try again later.",
+                    "bot"
+                );
+
+            }
+
+
+        } finally {
+
+            clearTimeout(timeout);
+
+            isLoading = false;
+
+            sendButton.disabled = false;
+
+            if (chatWindow.classList.contains("hari-open")) {
+
+                input.focus();
+
+            }
+
+            scrollToBottom();
+
+        }
+
+    }
+
+
+    // =============================================
+    // SEND BUTTON / ENTER KEY
+    // =============================================
+
+    form.addEventListener("submit", function (event) {
+
+        event.preventDefault();
+
+        sendMessage(input.value);
+
+    });
+
+
+    // =============================================
+    // SUGGESTED QUESTIONS
+    // =============================================
+
+    document.querySelectorAll(".hari-suggestion")
+        .forEach(function (button) {
+
+            button.addEventListener("click", function () {
+
+                const question = button.dataset.question;
+
+                sendMessage(question);
+
+            });
+
+        });
+
+})();
+
+</script>
+
+<!-- ================================================= -->
+<!-- ASK HARIHARAN AI - CHATBOT END                     -->
+<!-- ================================================= -->
 
 
 </body>
